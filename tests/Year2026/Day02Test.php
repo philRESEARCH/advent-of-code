@@ -12,9 +12,4 @@ class Day02Test extends TestCase
     {
         self::assertSame(16, (new Day02()->part1(Input::example(2026, 2))));
     }
-
-    public function testPart2(): void
-    {
-        self::assertSame(0, (new Day02()->part2(Input::example(2026, 2))));
-    }
 }

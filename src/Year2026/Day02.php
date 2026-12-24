@@ -33,6 +33,19 @@ class Day02 implements Day
 
     public function part2(string $input): int
     {
-        return 0;
+        $waypoints = array("r" => 7, "o" => 2, "y" => 3, "g" => 4, "b" => 5, "v" => 6);
+        $program = str_split($input);
+
+        usort($program, function($v1, $v2) use (&$waypoints){
+            $v1index = $waypoints[$v1];
+            $v2index = $waypoints[$v2];
+
+            if ($v1index == $v2index){
+                return 0;
+            }
+            return ($v1index > $v2index) ? -1 : 1;
+        });
+
+        return $this->part1(implode($program));
     }
 }
